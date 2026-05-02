@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- Title shown in browser tab -->
+    <title>Password Strength Checker</title>
+
+    <style>
+        /* Styling the page */
+        body {
+            text-align: center;
+            font-family: Arial;
+            margin-top: 100px;
+        }
+
+        /* Input box styling */
+            input {
+            padding: 10px;
+            width: 200px;
+        }
+
+        /* Button styling */
+        button {
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        /* Result text styling */
+        #ans {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Heading -->
+<h2>Password Strength Checker 🔐</h2>
+
+<!-- Input field for password -->
+<input type="text" id="pass" placeholder="Enter password"><br>
+
+<!-- Button to check strength -->
+<button onclick="checkPass()">Check Strength</button>
+
+<!-- Area to display result -->
+<p id="ans"></p>
+
+<script>
+
+    // Function runs when button is clicked
+    function checkPass() {
+
+        // Get value from input box
+        let p = document.getElementById("pass").value;
+
+        // If user didn't enter anything
+        if (p == "") {
+            document.getElementById("ans").innerText = "Please enter password";
+        }
+
+        // If password length is less than 4
+        else if (p.length < 4) {
+            document.getElementById("ans").innerText = "Weak Password ❌";
+        }
+        // If password length is between 4 and 7
+        else if (p.length < 8) {
+            document.getElementById("ans").innerText = "Medium Password ⚠️";
+        }
+
+        // If password length is 8 or more
+        else {
+            document.getElementById("ans").innerText = "Strong Password 💪";
+        }
+    }
+
+</script>
+
+</body>
+</html>
